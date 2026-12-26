@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Buddhism: The Religion of No-Religion – Alan Watts Summary</title>
+    <style>
+      :root {
+        --bg-base: #fcfbfa;
+        --text-main: #1c1b1a;
+        --accent-zen: #722f25;
+        --accent-muted: #526355;
+        --card-surface: #ffffff;
+        --border-light: #e8e4dc;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+          Arial, sans-serif;
+        background-color: var(--bg-base);
+        color: var(--text-main);
+        line-height: 1.6;
+      }
+
+      header {
+        background-color: var(--card-surface);
+        border-bottom: 1px solid var(--border-light);
+        padding: 3rem 1.5rem;
+        text-align: center;
+      }
+
+      .header-container {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      header h1 {
+        font-size: 2.2rem;
+        color: var(--accent-zen);
+        margin-bottom: 0.5rem;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+      }
+
+      header .subtitle {
+        font-size: 1.1rem;
+        color: #555;
+        font-style: italic;
+        margin-bottom: 1.5rem;
+      }
+
+      .badge {
+        display: inline-block;
+        background-color: #f0ebe1;
+        color: var(--accent-zen);
+        padding: 0.3rem 0.8rem;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      main {
+        max-width: 1000px;
+        margin: 2rem auto;
+        padding: 0 1.5rem;
+      }
+
+      .quote-banner {
+        background-color: #faf7f2;
+        border-left: 4px solid var(--accent-zen);
+        padding: 1.5rem;
+        margin-bottom: 3rem;
+        border-radius: 0 8px 8px 0;
+      }
+
+      .quote-banner p {
+        font-size: 1.1rem;
+        font-style: italic;
+        color: #333;
+      }
+
+      .quote-banner span {
+        display: block;
+        margin-top: 0.5rem;
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--accent-muted);
+      }
+
+      h2 {
+        font-size: 1.6rem;
+        color: var(--accent-zen);
+        margin-bottom: 1.5rem;
+        border-bottom: 1px solid var(--border-light);
+        padding-bottom: 0.5rem;
+      }
+
+      .chapter-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        margin-bottom: 3rem;
+      }
+
+      @media (min-width: 768px) {
+        .chapter-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      .chapter-card {
+        background-color: var(--card-surface);
+        border: 1px solid var(--border-light);
+        border-radius: 8px;
+        padding: 2rem;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.01);
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+      }
+
+      .chapter-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.03);
+      }
+
+      .chapter-num {
+        font-size: 0.85rem;
+        color: var(--accent-muted);
+        font-weight: bold;
+        text-transform: uppercase;
+        margin-bottom: 0.25rem;
+      }
+
+      .chapter-card h3 {
+        font-size: 1.3rem;
+        margin-bottom: 1rem;
+        color: var(--text-main);
+      }
+
+      .chapter-card ul {
+        list-style-type: none;
+      }
+
+      .chapter-card ul li {
+        margin-bottom: 0.8rem;
+        font-size: 0.95rem;
+        padding-left: 1.2rem;
+        position: relative;
+      }
+
+      .chapter-card ul li::before {
+        content: "•";
+        color: var(--accent-zen);
+        position: absolute;
+        left: 0;
+        font-weight: bold;
+      }
+
+      .visual-insight {
+        background-color: #f5f2eb;
+        border: 1px dashed var(--accent-zen);
+        border-radius: 8px;
+        padding: 2rem;
+        margin-bottom: 4rem;
+        text-align: center;
+      }
+
+      .visual-insight h4 {
+        font-size: 1.1rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: var(--accent-zen);
+        margin-bottom: 1rem;
+      }
+
+      .concept-flow {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+        margin: 1.5rem 0;
+      }
+
+      @media (min-width: 600px) {
+        .concept-flow {
+          flex-direction: row;
+        }
+      }
+
+      .concept-box {
+        background: var(--card-surface);
+        padding: 1rem 1.5rem;
+        border-radius: 4px;
+        border: 1px solid var(--border-light);
+        font-weight: 600;
+        min-width: 200px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+      }
+
+      .concept-arrow {
+        font-size: 1.5rem;
+        color: var(--accent-muted);
+      }
+
+      .quotes-section {
+        margin-bottom: 4rem;
+      }
+
+      .audio-quote-card {
+        background-color: var(--card-surface);
+        border: 1px solid var(--border-light);
+        border-radius: 8px;
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .audio-quote-card .en {
+        font-size: 1.1rem;
+        color: var(--accent-zen);
+        font-style: italic;
+        font-weight: 500;
+        margin-bottom: 0.75rem;
+        position: relative;
+        padding-left: 1.5rem;
+      }
+
+      .audio-quote-card .en::before {
+        content: "“";
+        font-size: 2.5rem;
+        position: absolute;
+        left: 0;
+        top: -10px;
+        color: #e0dbd1;
+        font-family: Georgia, serif;
+      }
+
+      .audio-quote-card .de {
+        font-size: 0.95rem;
+        color: #555;
+        border-top: 1px solid #f0ebe1;
+        padding-top: 0.75rem;
+      }
+
+      .takeaway-section {
+        background-color: #f1f3f1;
+        border: 1px solid #dcdfdc;
+        border-radius: 8px;
+        padding: 2rem;
+        margin-top: 3rem;
+      }
+
+      .takeaway-section h2 {
+        color: var(--accent-muted);
+        border-bottom-color: #cbd2cb;
+      }
+
+      .takeaway-item {
+        margin-bottom: 1rem;
+      }
+
+      .takeaway-item strong {
+        color: var(--accent-zen);
+      }
+
+      footer {
+        text-align: center;
+        padding: 3rem 1.5rem;
+        font-size: 0.9rem;
+        color: #666;
+        border-top: 1px solid var(--border-light);
+        background-color: var(--card-surface);
+        margin-top: 4rem;
+      }
+      .jung-button {
+        position: relative;
+        margin-top: 30px;
+        background: #11151c;
+        color: #928472;
+        font-size: 1.1rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        padding: 18px 40px;
+        border: 1px solid rgb(146, 132, 114, 0.2);
+        border-radius: 4px;
+        cursor: pointer;
+        overflow: hidden;
+        transition: all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+      }
+
+      .jung-button::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        background: radial-gradient(
+          circle,
+          rgba(212, 175, 55, 0.25) 0%,
+          rgba(212, 175, 55, 0) 70%
+        );
+        transform: translate(-50%, -50%);
+        transition:
+          width 0.6s ease,
+          height 0.6s ease;
+        z-index: 1;
+      }
+
+      .jung-button:hover {
+        color: #f3e5ab;
+        border-color: rgba(212, 175, 55, 0.6);
+        box-shadow:
+          0 0 30px rgba(212, 175, 55, 0.3),
+          inset 0 0 15px rgba(212, 175, 55, 0.1);
+        text-shadow: 0 0 8px rgba(243, 229, 171, 0.6);
+      }
+
+      .jung-button:hover::before {
+        width: 300px;
+        height: 300px;
+      }
+
+      .jung-button span {
+        position: relative;
+        z-index: 2;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="header-container">
+        <span class="badge">Audiobook Summary</span>
+        <h1>Buddhism: The Religion of No-Religion</h1>
+        <p class="subtitle">
+          von Alan Watts – Essenzen der Mahayana & Zen-Lehren
+        </p>
+      </div>
+    </header>
+
+    <main>
+      <section class="quote-banner">
+        <p>
+          "Wenn wir die Erfüllung des Buddhismus erreichen, gibt es keinen
+          Buddha, keinen Tempel, keinen Gong und keine Glocke mehr – weil die
+          ganze Welt zum Klang der Glocke wird."
+        </p>
+        <span>— Alan Watts</span>
+      </section>
+
+      <h2>Die Kernkapitel im Überblick</h2>
+      <div class="chapter-grid">
+        <div class="chapter-card">
+          <div class="chapter-num">Kapitel I</div>
+          <h3>The Journey from India</h3>
+          <ul>
+            <li>
+              <strong>Kosmologischer Bruch:</strong> Watts kontrastiert das
+              westliche, lineare Gottesbild mit dem indischen Konzept des
+              Universums als zyklisches, kosmisches Schauspiel (Lila).
+            </li>
+            <li>
+              <strong>Hinduismus vs. Buddhismus:</strong> Während der Hinduismus
+              auf das universelle Selbst (Atman/Brahman) abzielt, dekonstruiert
+              der Buddhismus jede feste Identität.
+            </li>
+          </ul>
+        </div>
+
+        <div class="chapter-card">
+          <div class="chapter-num">Kapitel II</div>
+          <h3>The Middle Way</h3>
+          <ul>
+            <li>
+              <strong>Jenseits der Extreme:</strong> Der "Mittlere Weg" meint
+              nicht bloße Mäßigung, sondern das Transzendieren von dualistischen
+              Gegensätzen (wie Geist vs. Materie oder Gut vs. Böse).
+            </li>
+            <li>
+              <strong>Die Vier edlen Wahrheiten:</strong> Watts interpretiert
+              Leiden (Dukkha) als ein "Verhaken" des Geistes durch das
+              krampfhafte Festhalten an einer sich ständig verändernden Welt.
+            </li>
+          </ul>
+        </div>
+
+        <div class="chapter-card">
+          <div class="chapter-num">Kapitel III</div>
+          <h3>Religion of No-Religion</h3>
+          <ul>
+            <li>
+              <strong>Die Kern-Methode:</strong> Wahre Spiritualität befreit den
+              Menschen von jeder Dogmatik – auch von religiös-buddhistischen
+              Konzepten.
+            </li>
+            <li>
+              <strong>Die Spuren der Vögel:</strong> Watts nutzt die
+              Zen-Metapher "Die Spur eines Vogels am Himmel". Ein wahrer
+              Erleuchteter hinterlässt keine künstliche, fromme Frömmigkeit oder
+              spirituelle Fußabdrücke – er ist radikal gewöhnlich.
+            </li>
+            <li>
+              <strong>Das Floß-Gleichnis:</strong> Die buddhistische Lehre ist
+              wie ein Floß, um einen Fluss (das Leiden) zu überqueren. Wer am
+              anderen Ufer ankommt, trägt das Boot nicht auf dem Rücken weiter,
+              sondern lässt es hinter sich.
+            </li>
+          </ul>
+        </div>
+
+        <div class="chapter-card">
+          <div class="chapter-num">Kapitel IV</div>
+          <h3>Buddhism As Dialogue</h3>
+          <ul>
+            <li>
+              <strong>Keine Doktrin, sondern Therapie:</strong> Buddhismus wird
+              als psychotherapeutische Methode beschrieben, um den Verstand aus
+              logischen Fallen zu befreien.
+            </li>
+            <li>
+              <strong>Die Funktion von Koans:</strong> Unlösbare Rätsel zwingen
+              den denkenden Intellekt zur Kapitulation, damit Realität direkt
+              erfahren werden kann.
+            </li>
+          </ul>
+        </div>
+
+        <div class="chapter-card">
+          <div class="chapter-num">Kapitel V</div>
+          <h3>Wisdom of the Mountains</h3>
+          <ul>
+            <li>
+              <strong>Natur als Spiegel:</strong> Watts zeigt auf, wie der
+              Mensch der Natur nicht gegenübersteht, sondern ein organischer
+              Teil von ihr ist – genau wie Blätter an einem Baum.
+            </li>
+            <li>
+              <strong>Die Einsamkeit des Zen:</strong> Das Konzept von "Sabi"
+              oder die friedliche Isolation in den Bergen als reinigender
+              Kontrast zum künstlichen Lärm der Gesellschaft.
+            </li>
+          </ul>
+        </div>
+
+        <div class="chapter-card">
+          <div class="chapter-num">Kapitel VI</div>
+          <h3>Transcending Duality</h3>
+          <ul>
+            <li>
+              <strong>Das kosmische Spiel:</strong> Licht existiert nur durch
+              Dunkelheit, Leben nur durch den Tod. Watts fordert auf, dieses
+              Spiel anzunehmen, statt eine Seite zu bekämpfen.
+            </li>
+            <li>
+              <strong>Spontaneität (Ziran):</strong> Das Vertrauen in das
+              eigene, intuitive Funktionieren des Organismus ohne ständige,
+              blockierende Selbstkontrolle durch den Verstand.
+            </li>
+          </ul>
+        </div>
+
+        <div class="chapter-card">
+          <div class="chapter-num">Kapitel VII</div>
+          <h3>The Ordinary Mind</h3>
+          <ul>
+            <li>
+              <strong>Zurück auf dem Marktplatz:</strong> Die höchste Stufe der
+              Entwicklung im Mahayana-Zen führt den Suchenden zurück in den ganz
+              normalen, banalen Alltag.
+            </li>
+            <li>
+              <strong>Kein Heiligenschein:</strong> Wer vorgibt, "spiritueller"
+              als andere zu sein, hat Zen nicht verstanden. Der gewöhnliche
+              Geist (Ordinary Mind) ist der Buddha-Geist.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <section class="visual-insight">
+        <h4>Deep Dive: Das Paradox von Kapitel III</h4>
+        <p>
+          Buddhismus ist kein Glaubenssystem, sondern ein Werkzeug, um den
+          Verstand von Illusionen zu befreien. Sobald das Werkzeug seinen Zweck
+          erfüllt hat, lässt man es los.
+        </p>
+        <div class="concept-flow">
+          <div class="concept-box">Starre Konzepte & Egos</div>
+          <div class="concept-arrow">➔</div>
+          <div
+            class="concept-box"
+            style="border-color: var(--accent-zen); color: var(--accent-zen)"
+          >
+            Buddhismus als "Floß"
+          </div>
+          <div class="concept-arrow">➔</div>
+          <div class="concept-box">Radikale, freie Realität</div>
+        </div>
+        <p style="font-size: 0.9rem; color: #666; font-style: italic">
+          "Das Floß wird gebaut, um den Fluss zu überqueren – nicht, um es
+          danach auf dem Rücken durch die Wüste zu tragen."
+        </p>
+      </section>
+
+      <section class="quotes-section">
+        <h2>Hörbuch-Zitate im Originalton (Quotes)</h2>
+
+        <div class="audio-quote-card">
+          <div class="en">
+            "The provisional definition of Buddhism, then, is that it is a
+            psychotherapy, a technique of liberation, rather than a religion."
+          </div>
+          <div class="de">
+            <strong>Übersetzung:</strong> "Die vorläufige Definition des
+            Buddhismus lautet also, dass er eher eine Psychotherapie, eine
+            Methode der Befreiung, als eine Religion ist."
+          </div>
+        </div>
+
+        <div class="audio-quote-card">
+          <div class="en">
+            "Zen does not confuse spirituality with thinking about God while one
+            is peeling potatoes. Zen spirituality is just to peel the potatoes."
+          </div>
+          <div class="de">
+            <strong>Übersetzung:</strong> "Zen verwechselt Spiritualität nicht
+            damit, über Gott nachzudenken, während man Kartoffeln schält.
+            Zen-Spiritualität ist einfach, die Kartoffeln zu schälen."
+          </div>
+        </div>
+
+        <div class="audio-quote-card">
+          <div class="en">
+            "The real world is not a world of separate things. It is a seamless
+            garment where everything goes with everything else."
+          </div>
+          <div class="de">
+            <strong>Übersetzung:</strong> "Die reale Welt ist keine Welt aus
+            getrennten Dingen. Sie ist ein nahtloses Gewand, in dem alles mit
+            allem anderen einhergeht."
+          </div>
+        </div>
+      </section>
+
+      <section class="takeaway-section">
+        <h2>Das ultimative Kern-Takeaway</h2>
+        <div class="takeaway-item">
+          <p>
+            Alan Watts verdeutlicht in dieser Vortragsreihe, dass der Buddhismus
+            im tiefsten Sinne keine Religion ist, an die man "glauben" muss. Er
+            ist eine <strong>Befreiung von Konzepten</strong>. Das Ziel ist
+            nicht, ein "heiliger Mensch" zu werden, sondern die nackte,
+            unzensierte Wirklichkeit des gegenwärtigen Moments zu erleben. Wer
+            die Erleuchtung im Alltag und in seiner ganz normalen
+            "Gewöhnlichkeit" nicht findet, findet sie nirgendwo.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <button
+        class="jung-button"
+        onclick="window.location.href = 'watts2.html'"
+      >
+        <span>click to continue</span>
+      </button>
+    </footer>
+  </body>
+</html>

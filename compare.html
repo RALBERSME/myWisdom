@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Östliche Philosophien im Vergleich</title>
+    <style>
+      :root {
+        --bg-color: #f7f5f0;
+        --text-color: #2c2a29;
+        --primary-color: #8a3324;
+        --secondary-color: #4a5d4e;
+        --card-bg: #ffffff;
+        --border-color: #e0dbd1;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+          Arial, sans-serif;
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        line-height: 1.6;
+        padding: 0;
+      }
+
+      header {
+        background-color: var(--card-bg);
+        border-bottom: 1px solid var(--border-color);
+        padding: 2rem 1rem;
+        text-align: center;
+      }
+
+      header h1 {
+        font-size: 2rem;
+        color: var(--primary-color);
+        margin-bottom: 0.5rem;
+        font-weight: 700;
+      }
+
+      header p {
+        font-size: 1rem;
+        color: #666;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      main {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 1.5rem;
+      }
+
+      .intro-section {
+        background-color: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+      }
+
+      .intro-section h2 {
+        color: var(--secondary-color);
+        margin-bottom: 1rem;
+        font-size: 1.4rem;
+      }
+
+      .philosophies-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        margin-bottom: 2.5rem;
+      }
+
+      @media (min-width: 768px) {
+        .philosophies-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+
+      .card {
+        background-color: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        padding: 1.5rem;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+        display: flex;
+        flex-direction: column;
+      }
+
+      .card h3 {
+        font-size: 1.3rem;
+        margin-bottom: 1rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid var(--border-color);
+      }
+
+      .card.hinduismus h3 {
+        color: #d97706;
+        border-bottom-color: #fef3c7;
+      }
+      .card.daoismus h3 {
+        color: var(--secondary-color);
+        border-bottom-color: #d1fae5;
+      }
+      .card.zen h3 {
+        color: var(--primary-color);
+        border-bottom-color: #fee2e2;
+      }
+
+      .card-quote {
+        font-style: italic;
+        background-color: #faf9f6;
+        padding: 0.75rem;
+        border-left: 3px solid var(--border-color);
+        margin-bottom: 1rem;
+        font-size: 0.95rem;
+      }
+
+      .card.hinduismus .card-quote {
+        border-left-color: #d97706;
+      }
+      .card.daoismus .card-quote {
+        border-left-color: var(--secondary-color);
+      }
+      .card.zen .card-quote {
+        border-left-color: var(--primary-color);
+      }
+
+      .card ul {
+        list-style-type: none;
+      }
+
+      .card ul li {
+        margin-bottom: 0.75rem;
+        font-size: 0.95rem;
+      }
+
+      .card ul li strong {
+        display: block;
+        color: #555;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .table-section {
+        background-color: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        padding: 1.5rem;
+        overflow-x: auto;
+      }
+
+      .table-section h2 {
+        margin-bottom: 1rem;
+        font-size: 1.4rem;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+        font-size: 0.95rem;
+      }
+
+      th,
+      td {
+        padding: 0.75rem 1rem;
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      th {
+        background-color: #faf9f6;
+        font-weight: 600;
+      }
+
+      tr:hover {
+        background-color: #fcfbf9;
+      }
+
+      @media (max-width: 600px) {
+        table {
+          font-size: 0.85rem;
+        }
+        th,
+        td {
+          padding: 0.5rem;
+        }
+      }
+
+      footer {
+        text-align: center;
+        padding: 2rem 1rem;
+        font-size: 0.85rem;
+        color: #888;
+        border-top: 1px solid var(--border-color);
+        margin-top: 3rem;
+        background-color: var(--card-bg);
+      }
+      .beach-btn {
+        position: relative;
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        width: 220px;
+        height: 45px;
+        background-color: var(--accent);
+        border: 2px solid #e5ba55;
+        border-radius: 30px;
+        text-decoration: none;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(247, 208, 112, 0.3);
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+        margin-top: 15px;
+      }
+
+      .beach-btn .btn-text {
+        position: relative;
+        z-index: 2;
+        font-family: "Arial", sans-serif;
+        font-size: 16px;
+        font-weight: bold;
+        color: #2c3e50;
+        letter-spacing: 1px;
+        transition: color 0.4s ease;
+      }
+
+      .beach-btn .wave-bg {
+        position: absolute;
+        top: 100%;
+        left: -50%;
+        width: 200%;
+        height: 400%;
+        background: #0c73bc;
+        border-radius: 40%;
+        z-index: 1;
+        transition: top 0.6s ease;
+      }
+
+      .beach-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(52, 152, 219, 0.4);
+      }
+
+      .beach-btn:hover .btn-text {
+        color: #ffffff;
+      }
+
+      .beach-btn:hover .wave-bg {
+        top: -60%;
+        animation: ocean-wave 4s linear infinite;
+      }
+
+      @keyframes ocean-wave {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      @media (max-width: 480px) {
+        .beach-btn {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Weisheitslehren Asiens</h1>
+      <p>
+        Ein kompakter Vergleich zwischen Hinduismus, Daoismus und Zen-Buddhismus
+        sowie deren historischen Verknüpfungen.
+      </p>
+    </header>
+
+    <main>
+      <section class="intro-section">
+        <h2>Gemeinsame Ursprünge?</h2>
+        <p>
+          <strong>Nein, sie haben keinen einzelnen Ursprung.</strong> Sie
+          entstammen zwei verschiedenen spirituellen Wiegen Asiens: Die indische
+          Wurzel (Veda-Kultur) brachte den <strong>Hinduismus</strong> hervor.
+          Unabhängig davon entstand in China der <strong>Daoismus</strong>. Der
+          <strong>Zen-Buddhismus</strong> ist das historische Kind aus der Ehe
+          beider Welten: Als der indische Buddhismus nach China wanderte,
+          verschmolz er mit dem Daoismus (Chan) und fand in Japan seine heutige,
+          minimalistische Form als Zen.
+        </p>
+      </section>
+
+      <section class="philosophies-grid">
+        <div class="card hinduismus">
+          <h3>Hinduismus</h3>
+          <div class="card-quote">
+            "Du bist im tiefsten Inneren göttlich. Finde den Funken Gottes in
+            dir und verbinde dich mit dem großen Ganzen."
+          </div>
+          <ul>
+            <li>
+              <strong>Das Höchste Prinzip</strong>Brahman – Die allumfassende
+              Weltseele, die in allem existiert.
+            </li>
+            <li>
+              <strong>Das Ziel</strong>Moksha – Befreiung aus dem Kreislauf der
+              Wiedergeburten.
+            </li>
+            <li>
+              <strong>Die Praxis</strong>Yoga, Meditation, Rituale und die
+              Hingabe an Gottheiten.
+            </li>
+          </ul>
+        </div>
+
+        <div class="card daoismus">
+          <h3>Daoismus</h3>
+          <div class="card-quote">
+            "Hör auf zu kämpfen. Werde weich wie Wasser, passe dich dem
+            natürlichen Lauf der Dinge an und lebe spontan."
+          </div>
+          <ul>
+            <li>
+              <strong>Das Höchste Prinzip</strong>Das Dao – Der uranfängliche,
+              namenlose Fluss des Lebens und der Natur.
+            </li>
+            <li>
+              <strong>Das Ziel</strong>Einklang mit der Natur, Spontaneität und
+              langes, gesundes Leben.
+            </li>
+            <li>
+              <strong>Die Praxis</strong>Wu Wei (Handeln durch Nichthandeln),
+              Qigong, Tai Chi.
+            </li>
+          </ul>
+        </div>
+
+        <div class="card zen">
+          <h3>Zen-Buddhismus</h3>
+          <div class="card-quote">
+            "Es gibt nichts zu erreichen. Setz dich einfach hin, lass die
+            Konzepte los und erfahre die nackte Realität."
+          </div>
+          <ul>
+            <li>
+              <strong>Das Höchste Prinzip</strong>Die Leere (Sunyata) / Die
+              allgegenwärtige Buddha-Natur.
+            </li>
+            <li>
+              <strong>Das Ziel</strong>Satori – Das plötzliche Erwachen im
+              gegenwärtigen Moment.
+            </li>
+            <li>
+              <strong>Die Praxis</strong>Zazen (Sitzmeditation in Stille) und
+              die Arbeit mit Koans (Rätseln).
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="table-section">
+        <h2>Direkter Vergleich</h2>
+        <div style="overflow-x: auto">
+          <table>
+            <thead>
+              <tr>
+                <th>Merkmal</th>
+                <th>Hinduismus</th>
+                <th>Daoismus</th>
+                <th>Zen-Buddhismus</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Ursprung</strong></td>
+                <td>Indien (Ur-Samen der Veda-Kultur)</td>
+                <td>China (Philosophie von Laozi)</td>
+                <td>Japan (Synthese aus China/Indien)</td>
+              </tr>
+              <tr>
+                <td><strong>Götterwelt</strong></td>
+                <td>Polytheistisch / Monistisch (Viele Götter)</td>
+                <td>Kosmologisch (Keine Schöpfergötter)</td>
+                <td>Atheistisch / Non-theistisch (Keine Götter)</td>
+              </tr>
+              <tr>
+                <td><strong>Kultur & Stil</strong></td>
+                <td>Farbenfroh, maximalistisch, prachtvoll</td>
+                <td>Organisch, fließend, naturverbunden</td>
+                <td>Minimalistisch, streng geordnet, schlicht</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <a href="index2.html" class="beach-btn">
+        <span class="btn-text">➥ weiter</span>
+        <span class="wave-bg"></span>
+      </a>
+    </footer>
+  </body>
+</html>

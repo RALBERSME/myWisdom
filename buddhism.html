@@ -1,0 +1,818 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Die Essenz des Buddhismus</title>
+    <style>
+      :root {
+        --bg-color: #121212;
+        --card-bg: #1e1e1e;
+        --accent-color: #d4af37;
+        --text-color: #e0e0e0;
+        --text-muted: #a0a0a0;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        line-height: 1.6;
+        padding-bottom: 60px;
+      }
+
+      header {
+        background:
+          linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)),
+          url("Images/pink.png") center/cover;
+        background-position: 90% 30%;
+        height: 40vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        color: white;
+        padding: 20px;
+        border-bottom: 3px solid var(--accent-color);
+      }
+
+      header h1 {
+        font-size: 2.5rem;
+        color: var(--accent-color);
+        margin-bottom: 10px;
+      }
+
+      .container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      section {
+        margin: 60px 0;
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s ease-out;
+      }
+
+      section.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      h2 {
+        color: var(--accent-color);
+        border-bottom: 1px solid #333;
+        padding-bottom: 10px;
+        margin-bottom: 20px;
+        font-size: 1.8rem;
+      }
+
+      .intro-p {
+        font-size: 1.1rem;
+        color: var(--text-muted);
+        margin-bottom: 30px;
+      }
+
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        background: var(--card-bg);
+        border-radius: 8px;
+        overflow: hidden;
+        border: 1px solid #333;
+      }
+
+      .tab-btn {
+        flex: 1;
+        padding: 15px;
+        background: #252525;
+        color: var(--text-color);
+        border: none;
+        cursor: pointer;
+        font-weight: bold;
+        transition: background 0.3s;
+        min-width: 150px;
+      }
+
+      .tab-btn.active {
+        background: var(--accent-color);
+        color: black;
+      }
+
+      .tab-content {
+        display: none;
+        padding: 25px;
+        width: 100%;
+        background: var(--card-bg);
+      }
+
+      .tab-content.active {
+        display: block;
+        animation: fadeIn 0.5s ease;
+      }
+
+      .example-box {
+        background: #2a2a2a;
+        border-left: 4px solid var(--accent-color);
+        padding: 15px 15px 25px 15px;
+        margin-top: 15px;
+        border-radius: 0 4px 4px 0;
+        font-style: italic;
+      }
+
+      .path-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 15px;
+      }
+
+      .path-item {
+        background: var(--card-bg);
+        border: 1px solid #333;
+        border-radius: 6px;
+        overflow: hidden;
+      }
+
+      .path-header {
+        padding: 15px 20px;
+        background: #252525;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: bold;
+        transition: background 0.3s;
+      }
+
+      .path-header:hover {
+        background: #2e2e2e;
+      }
+
+      .path-header::after {
+        content: "+";
+        color: var(--accent-color);
+        font-size: 1.4rem;
+        transition: transform 0.3s;
+      }
+
+      .path-item.open .path-header::after {
+        transform: rotate(45deg);
+      }
+
+      .path-body {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease-out;
+        padding: 0 20px;
+      }
+
+      .path-item.open .path-body {
+        padding: 20px;
+        border-top: 1px solid #333;
+      }
+
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+      }
+
+      .feature-card {
+        background: var(--card-bg);
+        padding: 25px;
+        border-radius: 8px;
+        border: 1px solid #333;
+      }
+
+      .feature-card h3 {
+        color: var(--accent-color);
+        margin-bottom: 15px;
+      }
+
+      .anicca-anim {
+        width: 100%;
+        height: 6px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--accent-color),
+          transparent
+        );
+        background-size: 200% 100%;
+        animation: flow 3s infinite linear;
+        margin-top: 15px;
+        border-radius: 3px;
+      }
+
+      .simulator {
+        background: var(--card-bg);
+        padding: 30px;
+        border-radius: 8px;
+        border: 1px solid #333;
+        text-align: center;
+      }
+
+      .sim-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        margin: 20px 0;
+        flex-wrap: wrap;
+      }
+
+      .sim-btn {
+        padding: 12px 25px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-weight: bold;
+        font-size: 1rem;
+        transition: transform 0.2s;
+      }
+
+      .sim-btn:hover {
+        transform: scale(1.05);
+      }
+
+      .btn-good {
+        background-color: #2e7d32;
+        color: white;
+      }
+      .btn-bad {
+        background-color: #c62828;
+        color: white;
+      }
+
+      .sim-result {
+        margin-top: 20px;
+        padding: 20px;
+        background: #252525;
+        border-radius: 6px;
+        min-height: 80px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 500;
+      }
+
+      .table-responsive {
+        overflow-x: auto;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: var(--card-bg);
+        border-radius: 8px;
+        overflow: hidden;
+        border: 1px solid #333;
+      }
+
+      th,
+      td {
+        padding: 15px;
+        text-align: left;
+        border-bottom: 1px solid #333;
+      }
+
+      th {
+        background-color: #252525;
+        color: var(--accent-color);
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes flow {
+        0% {
+          background-position: 200% 0;
+        }
+        100% {
+          background-position: -200% 0;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .tabs {
+          flex-direction: column;
+        }
+        .tab-btn {
+          width: 100%;
+        }
+      }
+      .beach-btn {
+        position: relative;
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        width: 220px;
+        height: 45px;
+        background-color: var(--accent);
+        border: 2px solid #e5ba55;
+        border-radius: 30px;
+        text-decoration: none;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(247, 208, 112, 0.3);
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+        margin-top: 15px;
+      }
+
+      .beach-btn .btn-text {
+        position: relative;
+        z-index: 2;
+        font-family: "Arial", sans-serif;
+        font-size: 16px;
+        font-weight: bold;
+        color: #d9e2eb;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: color 0.4s ease;
+      }
+
+      .beach-btn .wave-bg {
+        position: absolute;
+        top: 100%;
+        left: -50%;
+        width: 200%;
+        height: 400%;
+        background: #0c73bc;
+        border-radius: 40%;
+        z-index: 1;
+        transition: top 0.6s ease;
+      }
+
+      .beach-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(52, 152, 219, 0.4);
+      }
+
+      .beach-btn:hover .btn-text {
+        color: #ffffff;
+      }
+
+      .beach-btn:hover .wave-bg {
+        top: -60%;
+        animation: ocean-wave 4s linear infinite;
+      }
+
+      @keyframes ocean-wave {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      @media (max-width: 480px) {
+        .beach-btn {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Die Essenz des Buddhismus</h1>
+      <p>
+        Eine interaktive Entdeckungsreise durch Weisheit, Geistesschulung und
+        Ethik
+      </p>
+    </header>
+
+    <div class="container">
+      <section id="wahrheiten">
+        <h2>1. Die Vier Edlen Wahrheiten</h2>
+        <p class="intro-p">
+          Die grundlegende Diagnose des Buddha über den Zustand des menschlichen
+          Geistes.
+        </p>
+
+        <div class="tabs">
+          <button class="tab-btn active" onclick="openTab(event, 'w1')">
+            1. Das Leiden (Dukkha)
+          </button>
+          <button class="tab-btn" onclick="openTab(event, 'w2')">
+            2. Die Ursache (Samudaya)
+          </button>
+          <button class="tab-btn" onclick="openTab(event, 'w3')">
+            3. Die Beendigung (Nirodha)
+          </button>
+          <button class="tab-btn" onclick="openTab(event, 'w4')">
+            4. Der Weg (Magga)
+          </button>
+
+          <div id="w1" class="tab-content active">
+            <h3>Die Wahrheit vom Leiden</h3>
+            <p>
+              Das Leben bringt unvermeidlich schmerzhafte Erfahrungen, Verlust,
+              Alter und Unzufriedenheit. Selbst schöne Momente erzeugen Leid,
+              weil sie nicht ewig halten.
+            </p>
+            <div class="example-box">
+              <strong>Modernes Beispiel:</strong> Du kaufst dir ein neues Auto.
+              Die Freude ist riesig. Doch nach kurzer Zeit verfliegt der Reiz,
+              die Raten belasten dich, oder das Auto bekommt den ersten Kratzer.
+              Das anfängliche Glück schlägt in Sorge oder Enttäuschung um.
+            </div>
+          </div>
+
+          <div id="w2" class="tab-content">
+            <h3>Die Wahrheit von der Ursache des Leidens</h3>
+            <p>
+              Das Leiden entsteht durch das ständige, egoistische Verlangen
+              ("Haben-Wollen"), die innere Ablehnung unliebsamer Realitäten
+              ("Nicht-Haben-Wollen") und die Unwissenheit über die
+              Vergänglichkeit.
+            </p>
+            <div class="example-box">
+              <strong>Modernes Beispiel:</strong> Du planst ein perfektes Event
+              im Freien. Am besagten Tag regnet es stark. Der Regen an sich tut
+              nicht weh – das Leid entsteht allein durch deinen inneren
+              Widerstand und das krampfhafte Verlangen nach Sonnenschein.
+            </div>
+          </div>
+
+          <div id="w3" class="tab-content">
+            <h3>Die Wahrheit von der Beendigung des Leidens</h3>
+            <p>
+              Leiden hört auf, wenn man das egoistische Verlangen, die
+              Erwartungen und das Anhaften an vergängliche Dinge vollständig
+              loslässt. Das führt zu innerem Frieden (Nirwana).
+            </p>
+            <div class="example-box">
+              <strong>Modernes Beispiel:</strong> Du nimmst den Regen am
+              Eventtag vollkommen an und organisierst stattdessen gemütliche
+              Indoor-Spiele. Weil du die starre Erwartung losgelassen hast,
+              verschwindet der Ärger sofort.
+            </div>
+          </div>
+
+          <div id="w4" class="tab-content">
+            <h3>Die Wahrheit vom Weg zur Befreiung</h3>
+            <p>
+              Es gibt eine systematische Trainingsmethode, um das Loslassen im
+              Alltag zu erlernen und den Geist zu klären: den Edlen Achtfachen
+              Pfad.
+            </p>
+            <div class="example-box">
+              <strong>Modernes Beispiel:</strong> Statt blind deinen emotionalen
+              Impulsen (wie Wut oder Gier) zu folgen, nutzt du tägliche
+              Achtsamkeitspraxis, um deine mentalen Reaktionen bewusst zu
+              steuern.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="pfad">
+        <h2>2. Der Edle Achtfache Pfad</h2>
+        <p class="intro-p">
+          Der praktische Leitfaden für ein bewusstes Leben. Klicke auf die
+          Stufen, um lebensnahe Praxisbeispiele aufzuklappen.
+        </p>
+
+        <div class="path-grid">
+          <div class="path-item">
+            <div class="path-header" onclick="togglePath(this)">
+              Rechte Einsicht (Weisheit)
+            </div>
+            <div class="path-body">
+              <p>
+                Die Natur des Leidens, das Gesetz von Ursache und Wirkung
+                (Karma) und die Vergänglichkeit der Welt tiefgehend verstehen.
+              </p>
+              <div class="example-box">
+                <strong>Beispiel im Alltag:</strong> Zu akzeptieren, dass
+                materieller Besitz dir niemals dauerhaftes Seelenheil oder
+                unendliches Glück schenken kann.
+              </div>
+            </div>
+          </div>
+          <div class="path-item">
+            <div class="path-header" onclick="togglePath(this)">
+              Rechter Entschluss (Weisheit)
+            </div>
+            <div class="path-body">
+              <p>
+                Der klare Wille, ein Leben in Gewaltlosigkeit, Wohlwollen und
+                emotionaler Entsagung (Freiheit von Gier) anzustreben.
+              </p>
+              <div class="example-box">
+                <strong>Beispiel im Alltag:</strong> Sich morgens bewusst
+                vorzunehmen, den Tag über freundlich zu bleiben und nicht aus
+                verletztem Stolz oder Wut zu agieren.
+              </div>
+            </div>
+          </div>
+          <div class="path-item">
+            <div class="path-header" onclick="togglePath(this)">
+              Rechte Rede (Sittlichkeit)
+            </div>
+            <div class="path-body">
+              <p>
+                Der Verzicht auf Lügen, Lästereien, Beleidigungen und sinnloses
+                Gerede. Wahrheitsgetreu und heilsam kommunizieren.
+              </p>
+              <div class="example-box">
+                <strong>Beispiel im Alltag:</strong> Sich in der Kaffeepause
+                ganz bewusst aus dem Gespräch auszuklinken, wenn über abwesende
+                Kollegen hergezogen wird.
+              </div>
+            </div>
+          </div>
+          <div class="path-item">
+            <div class="path-header" onclick="togglePath(this)">
+              Rechtes Handeln (Sittlichkeit)
+            </div>
+            <div class="path-body">
+              <p>
+                Keine Lebewesen töten oder verletzen, nicht stehlen und ein
+                ethisches Sexualleben führen.
+              </p>
+              <div class="example-box">
+                <strong>Beispiel im Alltag:</strong> Eine verirrte Spinne oder
+                Wespe im Zimmer nicht mit einer Zeitung zu erschlagen, sondern
+                sie behutsam mit einem Glas nach draußen zu bringen.
+              </div>
+            </div>
+          </div>
+          <div class="path-item">
+            <div class="path-header" onclick="togglePath(this)">
+              Rechter Lebensunterhalt (Sittlichkeit)
+            </div>
+            <div class="path-body">
+              <p>
+                Einen Beruf ausüben, der keinem anderen Wesen Schaden zufügt
+                (z.B. kein Handel mit Waffen, Giften, Tieren zur Schlachtung
+                oder Betrug).
+              </p>
+              <div class="example-box">
+                <strong>Beispiel im Alltag:</strong> Die bewusste Entscheidung
+                gegen eine gut bezahlte Karriere in einem Konzern, der Menschen
+                ausbeutet oder die Umwelt zerstört.
+              </div>
+            </div>
+          </div>
+          <div class="path-item">
+            <div class="path-header" onclick="togglePath(this)">
+              Rechte Anstrengung (Geistesschulung)
+            </div>
+            <div class="path-body">
+              <p>
+                Schlechte Geisteszustände (Neid, Hass) gar nicht erst entstehen
+                lassen oder direkt stoppen. Gute Geisteszustände (Mitgefühl,
+                Ruhe) aktiv nähren.
+              </p>
+              <div class="example-box">
+                <strong>Beispiel im Alltag:</strong> Wenn du merkst, dass Neid
+                auf das neue Haus deines Freundes hochkommt, diesen Impuls
+                sofort zu stoppen und stattdessen ehrliche Mitfreude zu üben.
+              </div>
+            </div>
+          </div>
+          <div class="path-item">
+            <div class="path-header" onclick="togglePath(this)">
+              Rechte Achtsamkeit (Geistesschulung)
+            </div>
+            <div class="path-body">
+              <p>
+                Den eigenen Körper, die Gefühle und Gedanken im gegenwärtigen
+                Moment klar, wach und ohne Wertung beobachten.
+              </p>
+              <div class="example-box">
+                <strong>Beispiel im Alltag:</strong> Beim Essen wirklich nur zu
+                essen – jeden Bissen, die Konsistenz und den Geschmack voll
+                wahrzunehmen, statt nebenbei am Handy zu scrollen.
+              </div>
+            </div>
+          </div>
+          <div class="path-item">
+            <div class="path-header" onclick="togglePath(this)">
+              Rechte Konzentration (Geistesschulung)
+            </div>
+            <div class="path-body">
+              <p>
+                Den Geist durch Meditation so tief zu sammeln und auf ein Objekt
+                zu fokussieren, dass tiefe innere Ruhe und geistige Klarheit
+                entstehen.
+              </p>
+              <div class="example-box">
+                <strong>Beispiel im Alltag:</strong> Sich täglich 20 Minuten
+                ungestört hinzusetzen und die Aufmerksamkeit rein auf den
+                natürlichen Fluss des eigenen Atems zu lenken.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="merkmale">
+        <h2>3. Die Drei Daseinsmerkmale</h2>
+        <p class="intro-p">
+          Die drei grundlegenden Eigenschaften, die auf jedes Phänomen in
+          unserer Welt zutreffen.
+        </p>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <h3>Vergänglichkeit (Anicca)</h3>
+            <p>
+              Nichts bleibt, wie es ist. Gedanken, Galaxien, Jahreszeiten und
+              lebendige Körper entstehen, verändern sich fortlaufend und
+              vergehen wieder.
+            </p>
+            <div class="anicca-anim"></div>
+          </div>
+          <div class="feature-card">
+            <h3>Leidhaftigkeit (Dukkha)</h3>
+            <p>
+              Da alles sich ständig verändert, kann uns kein vergänglicher
+              Zustand und kein Objekt jemals eine dauerhafte, unzerstörbare
+              Zufriedenheit garantieren.
+            </p>
+          </div>
+          <div class="feature-card">
+            <h3>Nicht-Selbst (Anatta)</h3>
+            <p>
+              Es gibt keine starre, unveränderliche Seele oder ein ewiges "Ich".
+              Der Mensch ist ein dynamischer, fließender Prozess aus Körper,
+              Gefühlen und Gedanken.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="karma">
+        <h2>4. Karma und Wiedergeburt</h2>
+        <p class="intro-p">
+          Karma bedeutet übersetzt "Tat". Jede bewusste Handlung hinterlässt
+          einen energetischen Abdruck im Geist, der über Ursache und Wirkung die
+          Zukunft formt.
+        </p>
+
+        <div class="simulator">
+          <h3>Interaktiver Karma-Simulator</h3>
+          <p>
+            Triff eine bewusste Entscheidung, um die psychologische Konsequenz
+            nach buddhistischer Wahrheitslehre zu berechnen:
+          </p>
+
+          <div class="sim-buttons">
+            <button class="sim-btn btn-good" onclick="simulateKarma('good')">
+              Heilsame Tat (Mitgefühl)
+            </button>
+            <button class="sim-btn btn-bad" onclick="simulateKarma('bad')">
+              Unheilsame Tat (Gier/Zorn)
+            </button>
+          </div>
+
+          <div id="karmaResult" class="sim-result">
+            Klicke auf eine Schaltfläche, um die Auswirkung zu simulieren...
+          </div>
+        </div>
+      </section>
+
+      <section id="stroemungen">
+        <h2>5. Zen-Buddhismus & Tibetischer Buddhismus</h2>
+        <p class="intro-p">
+          Zwei unterschiedliche kulturelle Ausprägungen, die auf exakt denselben
+          buddhistischen Wurzeln basieren.
+        </p>
+
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Kriterium</th>
+                <th>Zen-Buddhismus (Mahayana)</th>
+                <th>Tibetischer Buddhismus (Vajrayana)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Ansatz</strong></td>
+                <td>
+                  Radikale Einfachheit. Fokus auf den leeren, stillen Geist im
+                  Alltag ohne Ablenkungen.
+                </td>
+                <td>
+                  Mystisch und rituell. Nutzung der vollen Sinneswelt, um
+                  Erleuchtung zu beschleunigen.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Praxis</strong></td>
+                <td>
+                  <strong>Zazen</strong> (Sitzen in Stille). Achtsamkeit beim
+                  Teetrinken, Gärtnern oder Putzen.
+                </td>
+                <td>
+                  Visualisierung von Buddha-Aspekten, Rezitation von Mantras und
+                  komplexe rituelle Tänze.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Methoden</strong></td>
+                <td>
+                  Nutzung von <strong>Koans</strong> (paradoxen Rätseln wie:
+                  *Wie klingt das Klatschen einer einzelnen Hand?*).
+                </td>
+                <td>
+                  Führung durch spirituelle Meister (**Lamas** wie den Dalai
+                  Lama) und das rituelle Streuen von Sandmandalas.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <a href="watts.html" class="beach-btn">
+        <span class="btn-text">➥ weiter geht's</span>
+        <span class="wave-bg"></span>
+      </a>
+    </div>
+
+    <script>
+      function openTab(evt, tabId) {
+        const contents = document.getElementsByClassName("tab-content");
+        for (let i = 0; i < contents.length; i++) {
+          contents[i].classList.remove("active");
+        }
+        const buttons = document.getElementsByClassName("tab-btn");
+        for (let i = 0; i < buttons.length; i++) {
+          buttons[i].classList.remove("active");
+        }
+        document.getElementById(tabId).classList.add("active");
+        evt.currentTarget.classList.add("active");
+      }
+
+      function togglePath(header) {
+        const item = header.parentElement;
+        const body = item.querySelector(".path-body");
+
+        if (item.classList.contains("open")) {
+          body.style.maxHeight = null;
+          item.classList.remove("open");
+        } else {
+          body.style.maxHeight = body.scrollHeight + "px";
+          item.classList.add("open");
+        }
+      }
+
+      function simulateKarma(type) {
+        const resultBox = document.getElementById("karmaResult");
+        if (type === "good") {
+          resultBox.innerHTML =
+            "<div style='color: #4caf50; text-align: left;'><strong>Heilsames Karma:</strong> Du hilfst jemandem uneigennützig aus tiefem Mitgefühl.<br><br>• <strong>Direkte Wirkung:</strong> Dein eigener Geist entspannt sich sofort, weitet sich und erfährt tiefe Freude.<br>• <strong>Langfristig:</strong> Du prägst dein Unterbewusstsein auf Harmonie. Dies bricht den Kreislauf von Gier und Hass und führt zu friedvolleren Reinkarnationszuständen (Samsara).</div>";
+        } else {
+          resultBox.innerHTML =
+            "<div style='color: #f44336; text-align: left;'><strong>Unheilsames Karma:</strong> Du belügst jemanden oder reagierst mit unkontrolliertem Zorn.<br><br>• <strong>Direkte Wirkung:</strong> Dein Geist verengt sich augenblicklich. Du verlierst sofort jeglichen inneren Frieden und erzeugst inneren Stress.<br>• <strong>Langfristig:</strong> Du verstärkst unbewusste Triebe aus Mangel und Aggression. Diese geistige Trübung bindet dich laut der Lehre fest an das Rad des Leidens und zieht leidvolle Erfahrungen nach sich.</div>";
+        }
+
+        resultBox.style.animation = "none";
+        resultBox.offsetHeight;
+        resultBox.style.animation = "fadeIn 0.5s ease";
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        const sections = document.querySelectorAll("section");
+        const observerOptions = {
+          root: null,
+          threshold: 0.1,
+        };
+
+        const observer = new IntersectionObserver(function (entries, observer) {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, observerOptions);
+
+        sections.forEach((section) => {
+          observer.observe(section);
+        });
+      });
+    </script>
+  </body>
+</html>

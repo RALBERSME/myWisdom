@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alan Watts: Zen & das Spiel des Lebens</title>
+    <style>
+      :root {
+        --bg-dark: #0f1115;
+        --card-bg: #1a1d24;
+        --accent: #e5ad35;
+        --text-light: #f1f2f6;
+        --text-muted: #a4b0be;
+        --cosmic-glow: rgba(229, 173, 53, 0.15);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: "Georgia", serif;
+      }
+
+      body {
+        background-color: var(--bg-dark);
+        color: var(--text-light);
+        line-height: 1.8;
+        overflow-x: hidden;
+      }
+
+      header {
+        min-height: 60vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 40px 20px;
+        background: radial-gradient(
+          circle at center,
+          #232731 0%,
+          var(--bg-dark) 70%
+        );
+        border-bottom: 1px solid rgba(229, 173, 53, 0.2);
+        position: relative;
+      }
+
+      header h1 {
+        font-size: 3rem;
+        color: var(--accent);
+        margin-bottom: 20px;
+        font-weight: normal;
+        letter-spacing: 1px;
+      }
+
+      header p {
+        font-size: 1.2rem;
+        max-width: 600px;
+        color: var(--text-muted);
+        font-style: italic;
+      }
+
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      section {
+        margin: 100px 0;
+        opacity: 0;
+        transform: translateY(40px);
+        transition: all 1s cubic-bezier(0.25, 1, 0.5, 1);
+      }
+
+      section.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      h2 {
+        font-size: 2rem;
+        color: var(--accent);
+        margin-bottom: 25px;
+        font-weight: normal;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .lead-text {
+        font-size: 1.2rem;
+        color: var(--text-light);
+        margin-bottom: 30px;
+      }
+
+      .music-box {
+        background: var(--card-bg);
+        border-radius: 12px;
+        padding: 40px;
+        text-align: center;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        position: relative;
+      }
+
+      .track-container {
+        width: 100%;
+        height: 8px;
+        background: #2c313d;
+        border-radius: 4px;
+        margin: 30px 0;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .track-progress {
+        width: 0%;
+        height: 100%;
+        background: var(--accent);
+        position: absolute;
+        top: 0;
+        left: 0;
+        transition: width 0.1s linear;
+      }
+
+      .music-btn {
+        background: transparent;
+        border: 2px solid var(--accent);
+        color: var(--accent);
+        padding: 12px 30px;
+        font-size: 1rem;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: all 0.3s;
+        font-family: sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .music-btn:hover {
+        background: var(--accent);
+        color: var(--bg-dark);
+        box-shadow: 0 0 15px var(--cosmic-glow);
+      }
+
+      .philosophy-insight {
+        margin-top: 25px;
+        min-height: 80px;
+        color: var(--text-muted);
+        font-style: italic;
+      }
+
+      .ego-container {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .ego-card {
+        background: var(--card-bg);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 8px;
+        padding: 25px;
+        cursor: pointer;
+        transition:
+          transform 0.3s,
+          border-color 0.3s;
+      }
+
+      .ego-card:hover {
+        transform: scale(1.02);
+        border-color: rgba(229, 173, 53, 0.4);
+      }
+
+      .ego-title {
+        font-size: 1.2rem;
+        color: var(--accent);
+        margin-bottom: 10px;
+      }
+
+      .ego-hidden-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s ease-out;
+        color: var(--text-muted);
+        font-size: 0.95rem;
+      }
+
+      .ego-card.active .ego-hidden-content {
+        max-height: 200px;
+        margin-top: 15px;
+        padding-top: 15px;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .meditation-showcase {
+        background: radial-gradient(
+          circle at center,
+          #1e222b 0%,
+          var(--card-bg) 100%
+        );
+        padding: 40px;
+        border-radius: 12px;
+        text-align: center;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .breathe-circle {
+        width: 120px;
+        height: 120px;
+        border: 3px solid var(--accent);
+        border-radius: 50%;
+        margin: 40px auto;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 0.9rem;
+        color: var(--accent);
+        animation: breathe 8s infinite ease-in-out;
+        box-shadow: 0 0 20px rgba(229, 173, 53, 0.1);
+      }
+
+      .quote-block {
+        border-left: 3px solid var(--accent);
+        padding-left: 25px;
+        margin: 40px 0;
+        font-style: italic;
+        font-size: 1.3rem;
+        color: var(--text-light);
+      }
+
+      @keyframes breathe {
+        0%,
+        100% {
+          transform: scale(1);
+          background-color: rgba(229, 173, 53, 0);
+        }
+        45%,
+        55% {
+          transform: scale(1.4);
+          background-color: rgba(229, 173, 53, 0.1);
+        }
+      }
+
+      @keyframes pulseGlow {
+        0%,
+        100% {
+          opacity: 0.3;
+        }
+        50% {
+          opacity: 0.6;
+        }
+      }
+
+      @media (max-width: 600px) {
+        header h1 {
+          font-size: 2rem;
+        }
+        .music-box,
+        .meditation-showcase {
+          padding: 20px;
+        }
+      }
+      .beach-btn {
+        position: relative;
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        width: 220px;
+        height: 45px;
+        background-color: var(--accent);
+        border: 2px solid #e5ba55;
+        border-radius: 30px;
+        text-decoration: none;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(247, 208, 112, 0.3);
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+        margin-top: 15px;
+      }
+
+      .beach-btn .btn-text {
+        position: relative;
+        z-index: 2;
+        font-family: "Arial", sans-serif;
+        font-size: 16px;
+        font-weight: bold;
+        color: #2c3e50;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: color 0.4s ease;
+      }
+
+      .beach-btn .wave-bg {
+        position: absolute;
+        top: 100%;
+        left: -50%;
+        width: 200%;
+        height: 400%;
+        background: #0c73bc;
+        border-radius: 40%;
+        z-index: 1;
+        transition: top 0.6s ease;
+      }
+
+      .beach-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(52, 152, 219, 0.4);
+      }
+
+      .beach-btn:hover .btn-text {
+        color: #ffffff;
+      }
+
+      .beach-btn:hover .wave-bg {
+        top: -60%;
+        animation: ocean-wave 4s linear infinite;
+      }
+
+      @keyframes ocean-wave {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      @media (max-width: 480px) {
+        .beach-btn {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Alan Watts & die Essenz des Zen</h1>
+      <p>
+        „Du bist nicht als Fremdling in diese Welt gekommen. Du bist aus ihr
+        hervorgegangen, genau wie eine Welle aus dem Ozean.“
+      </p>
+    </header>
+
+    <div class="container">
+      <section id="musik">
+        <h2>1. Das Leben ist kein Wettlauf, sondern Musik</h2>
+        <p class="lead-text">
+          Der westliche Mensch, so Watts, ist zukunftssüchtig. Wir leben für das
+          nächste Ziel: die Schule schaffen, die Karriere aufbauen, die Rente
+          erreichen. Zen bricht diese Konditionierung mit einer simplen
+          Wahrheit.
+        </p>
+
+        <div class="music-box">
+          <p>
+            Starte die "Sinfonie des Lebens", um zu verstehen, was Watts meinte:
+          </p>
+
+          <div class="track-container">
+            <div class="track-progress" id="musicProgress"></div>
+          </div>
+
+          <button class="music-btn" id="playBtn" onclick="toggleSymphony()">
+            Sinfonie abspielen
+          </button>
+
+          <div class="philosophy-insight" id="musicInsight">
+            Klicke auf den Button. Wo liegt der eigentliche Sinn eines
+            Musikstücks?
+          </div>
+        </div>
+      </section>
+
+      <section id="ego">
+        <h2>2. Die Illusion des „Haut-Sack-Egos“</h2>
+        <p class="lead-text">
+          Wir fühlen uns im Westen oft als isolierte Egos, die in einem Körper
+          gefangen sind und gegen eine kalte, fremde Außenwelt kämpfen müssen.
+          Watts nannte das das <em>„Skin-encapsulated ego“</em>. Im Buddhismus
+          ist diese Trennung eine reine Illusion (Anatta).
+        </p>
+
+        <div class="ego-container">
+          <div class="ego-card" onclick="toggleEgoCard(this)">
+            <div class="ego-title">Der Denkfehler der Isolation ➔</div>
+            <div class="ego-hidden-content">
+              Wir glauben, wir seien ein Subjekt, das getrennt von den Objekten
+              da draußen existiert. Doch Watts erinnert uns: Du kannst keine
+              Strömung ohne das Wasser haben. Du existierst nur, weil das
+              restliche Universum existiert.
+            </div>
+          </div>
+
+          <div class="ego-card" onclick="toggleEgoCard(this)">
+            <div class="ego-title">Die Metapher vom Apfelbaum ➔</div>
+            <div class="ego-hidden-content">
+              Genauso wie ein Apfelbaum „äpfelt“, bringt die Erde und das
+              gesamte Universum Menschen hervor. Du bist kein separater
+              Beobachter, der auf die Welt geworfen wurde – du bist ein aktiver
+              Ausdruck dieser Welt.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="meditation">
+        <h2>3. Meditation ist absolut nutzlos</h2>
+        <p class="lead-text">
+          Westliche Menschen versuchen selbst aus Meditation eine
+          Leistungsdisziplin zu machen (z.B. „Ich meditiere, um produktiver oder
+          ruhiger zu werden“). Aus Sicht des Zen und Alan Watts verfehlt das den
+          gesamten Punkt.
+        </p>
+
+        <div class="meditation-showcase">
+          <p>
+            Echtes Zazen (Sitzen in Stille) hat keinen Zweck, kein Ziel und
+            keine Zukunft. Es ist das pure Verweilen im Jetzt – so wie man
+            tanzt, um zu tanzen, und nicht, um an einem bestimmten Punkt im Raum
+            anzukommen.
+          </p>
+
+          <div class="breathe-circle" id="breatheText">Atme ein</div>
+
+          <p style="color: var(--text-muted); font-size: 0.95rem">
+            Beobachte den Kreis. Er versucht nicht, ein perfekter Kreis zu
+            werden. Er dehnt sich nur aus und zieht sich zusammen. Genau wie
+            dein Leben im jetzigen Moment.
+          </p>
+        </div>
+      </section>
+
+      <section id="spiel">
+        <h2>4. Das große kosmische Versteckspiel</h2>
+        <p class="lead-text">
+          Watts übersetzte das Konzept von <strong>Samsara</strong> (Kreislauf)
+          und <strong>Nirwana</strong> (Befreiung) oft als ein kosmisches Spiel
+          von Verstecken und Suchen (basierend auf der hinduistischen und
+          buddhistischen Philosophie der Einheit).
+        </p>
+
+        <div class="quote-block">
+          „Gott bzw. das kosmische Bewusstsein liebt es, Verstecken zu spielen.
+          Es versteckt sich in uns allen und vergisst vorübergehend, wer es
+          eigentlich ist, um das Abenteuer zu erleben, sich selbst
+          wiederzuentdecken. Aufwachen (Erleuchtung) bedeutet einfach zu merken:
+          Ach, ich bin es ja selbst!“
+        </div>
+
+        <p>
+          Zen versucht nicht, dich zu verändern oder dich zu verbessern. Es will
+          dir lediglich den metaphysischen Witz offenbaren: Du suchst panisch
+          nach dem Sinn des Lebens und nach Gott, während der Sucher selbst das
+          ist, wonach er sucht.
+        </p>
+      </section>
+      <a href="compare.html" class="beach-btn">
+        <span class="btn-text">➥ weiter geht's</span>
+        <span class="wave-bg"></span>
+      </a>
+    </div>
+
+    <script>
+      let intervalId = null;
+      let isPlaying = false;
+
+      function toggleSymphony() {
+        const progress = document.getElementById("musicProgress");
+        const btn = document.getElementById("playBtn");
+        const insight = document.getElementById("musicInsight");
+
+        if (isPlaying) {
+          clearInterval(intervalId);
+          progress.style.width = "0%";
+          btn.innerText = "Sinfonie abspielen";
+          insight.innerHTML =
+            "Klicke auf den Button. Wo liegt der eigentliche Sinn eines Musikstücks?";
+          isPlaying = false;
+        } else {
+          isPlaying = true;
+          btn.innerText = "Sinfonie stoppen";
+          let width = 0;
+
+          intervalId = setInterval(() => {
+            if (width >= 100) {
+              clearInterval(intervalId);
+              btn.innerText = "Erneut abspielen";
+              insight.innerHTML =
+                "<strong>Alan Watts' Erkenntnis:</strong> Wenn der Sinn von Musik darin bestünde, ans Ende des Stücks zu gelangen, wären die schnellsten Orchester die besten. Aber Musik ist kein Wettrennen. Man tanzt, während die Musik spielt. Genauso ist es mit deinem Leben.";
+            } else {
+              width += 0.5;
+              progress.style.width = width + "%";
+
+              if (width > 20 && width < 60) {
+                insight.innerText =
+                  "Die Sinfonie läuft... eilst du gerade gedanklich zum Finale?";
+              }
+              if (width >= 60 && width < 95) {
+                insight.innerText =
+                  "Gleich ist sie vorbei. War das Ende das Ziel?";
+              }
+            }
+          }, 30);
+        }
+      }
+
+      function toggleEgoCard(card) {
+        document.querySelectorAll(".ego-card").forEach((c) => {
+          if (c !== card) c.classList.remove("active");
+        });
+
+        card.classList.toggle("active");
+      }
+
+      setInterval(() => {
+        const textEl = document.getElementById("breatheText");
+        if (textEl.innerText === "Atme ein") {
+          textEl.innerText = "Atme aus";
+        } else {
+          textEl.innerText = "Atme ein";
+        }
+      }, 4000);
+      document.addEventListener("DOMContentLoaded", function () {
+        const sections = document.querySelectorAll("section");
+        const observerOptions = {
+          root: null,
+          threshold: 0.15,
+        };
+
+        const observer = new IntersectionObserver(function (entries, observer) {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, observerOptions);
+
+        sections.forEach((section) => {
+          observer.observe(section);
+        });
+      });
+    </script>
+  </body>
+</html>
